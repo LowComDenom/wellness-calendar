@@ -13,8 +13,7 @@ console.log('Seed successful.')
 async function seed() {
   const user = await register('test_user', 'test_password')
   for (let i = 0; i < 5; i++){
-    await newNote({
-      user_id: user.id,
+    await newNote(user.id ,{
       date: faker.date.anytime(),
       title: `test note ${i + 1}`,
       description: `test description ${i + 1}`,

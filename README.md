@@ -32,8 +32,12 @@ A simple lifestyle journal to help you stay accountable. This collection of prog
 - [ ] User-generated note templates
 - [ ] User feedback derrived from stats
 - [ ] Themes
-- [ ] OAuth
+- [ ] OAuth Login
 - [ ] LLM integrations for smarter feedback
+
+## 3.0 : Experiments
+
+- [ ] Secure monetization
 
 # Core Deps
 
