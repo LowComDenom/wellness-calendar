@@ -12,7 +12,10 @@ A simple lifestyle journal to help you stay accountable. This collection of prog
 
 # How to run
 
-...
+1. Run `npm / pnpm / bun install ` in the project root
+2. Copy `example.env` to `.env` and add your Postgres server information there
+3. Run `npm db-refresh` to start and seed the database with mock data
+4. Run `npm run start` or `npm run dev` depending on environment to run the server
 
 # Major Release Roadmap
 
