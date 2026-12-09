@@ -12,10 +12,24 @@ A simple lifestyle journal to help you stay accountable. This collection of prog
 
 # How to run
 
-1. Run `npm / pnpm / bun install ` in the project root
-2. Copy `example.env` to `.env` and add your Postgres server information there
-3. Run `npm db-refresh` to start and seed the database with mock data
-4. Run `npm run start` or `npm run dev` depending on environment to run the server
+Prerequisites (until scripts are fixed to account for all environments):
+* bun
+* pnpm
+
+## Backend
+
+1. Run `pnpm install` in the project root
+2. Create a databased in Postgres called `wellness calendar`
+3. Copy `example.env` to `.env` and add your Postgres server information on the `DB_URL` line
+4. Add a value for `SECRET` in `.env`
+5. Run `pnpm db-refresh` to start and seed the database with mock data (currently drops tables on each run by default)
+6. Run `pnpm run start` or `pnpm run dev` depending on environment to run the server
+
+## Web Client
+
+1. Run `pnpm install` in the project root
+2. Add `VITE_API=/api` to `.env`
+3. Run `pnpm run dev`
 
 # Major Release Roadmap
 
