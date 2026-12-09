@@ -66,7 +66,7 @@ router.delete('/by-id/:id', async (req, res) => {
   res.status(204).end()
 })
 
-router.patch('/by-id/:id', requireBody(['date', 'title', 'description', 'type', 'fields']), async (req, res) => {
+router.patch('/by-id/:id', requireBody(['date', 'type', 'fields']), async (req, res) => {
   const note = await patchNote(req.note.id, req.body)
   res.status(201).send(note)
 })
