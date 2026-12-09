@@ -6,7 +6,7 @@ set -euo pipefail
 
 BASE_URL="${API_BASE_URL:-http://localhost:3000}"
 BASE_URL="${BASE_URL%/}"
-USERNAME="${TEST_USERNAME:-curl_test_$(date +%s)_${RANDOM}}"
+USERNAME="${TEST_USERNAME:-curl_test_${RANDOM}}"
 PASSWORD="${TEST_PASSWORD:-curl_test_password}"
 FALL_DATES=(2026-09-05 2026-09-17 2026-10-04 2026-10-19 2026-11-08 2026-11-22)
 NOTE_IDS=()
