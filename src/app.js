@@ -1,4 +1,5 @@
 import express from 'express'
+import cors from 'cors'
 
 import db from './db/pg-client'
 import getUserFromToken from './middleware/getUserFromToken'
@@ -11,6 +12,7 @@ const PORT = Number(process.env.PORT ?? 3000)
 await db.connect()
 
 app.use(express.json())
+app.use(cors())
 app.use(express.urlencoded({ extended: true }))
 app.use(getUserFromToken)
 

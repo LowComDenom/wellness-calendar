@@ -52,8 +52,7 @@ export async function getNotes(user_id) {
   const { rows: notes } = await db.query(
     `select id, user_id, to_char(date, 'YYYY-MM-DD') as date, title, description, type, fields
     from notes where user_id = $1`,
-    [user_id]
-  )
+    [user_id])
   
   return notes
 }
@@ -73,4 +72,30 @@ export async function getNotesByDate(user_id, date) {
   )
   
   return notes
+}
+
+export async function patchNote(id, updates) {
+  const { date, title, description, type, fields } = updates
+  
+  const { rows: [note] } = await db.query(
+    `update notes
+    set date = $2, title = $3, description = $4, type = $5 , fields = $6
+    where id = $1
+    returning
+      id,
+      user_id,
+      to_char(date, 'YYYY-MM-DD') as date,
+      title,
+      description,
+      type,
+      fields
+    `, [id, date, title, description, type, JSON.stringify(fields)])
+
+  return note
+}
+
+export async function deleteNote(id) {
+  const { rows: [note] } = await db.query(`delete from notes where id = $1 returning *`, [id])
+
+  return note
 }
