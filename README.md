@@ -45,18 +45,16 @@ A simple lifestyle journal that helps you stay accountable. This collection of a
 ### 2.0: Better Quality of Life and More Features
 
 - [ ] Timeline view
+- [ ] Goals
 - [ ] Stats and charts
 - [ ] Search
 - [ ] Pinned notes
+- [ ] Theming
+- [ ] Improved UX
+- [ ] OAuth
 - [ ] User-generated note templates
 - [ ] User feedback derived from stats
-- [ ] Themes
-- [ ] OAuth login
 - [ ] LLM integrations for smarter feedback
-
-### 3.0: Experiments
-
-- [ ] Secure monetization
 
 ## Core Dependencies
 
