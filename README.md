@@ -24,7 +24,7 @@ A simple lifestyle journal that helps you stay accountable. This collection of a
 2. Create a PostgreSQL database named `wellness calendar`.
 3. Copy `example.env` to `.env`, then set the PostgreSQL server information on the `DB_URL` line.
 4. Set a value for `SECRET` in `.env`.
-5. Run `pnpm db-refresh` to initialize and seed the database with mock data. By default, this command drops tables on each run.
+5. Run `pnpm run db-table` to initialize the tables. `pnpm db-refresh` will do the same, but also seeds in mock data and **drops tables on each run**.
 6. Run `pnpm run start` or `pnpm run dev`, depending on your environment.
 
 ### Web Client
