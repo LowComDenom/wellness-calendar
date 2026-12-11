@@ -5,8 +5,6 @@ A simple lifestyle journal to help you stay accountable. This collection of prog
 | Platform | Repo |
 |----------|------|
 | Web      | https://github.com/LowComDenom/wellness-calendar-web.git |
-| Appkit   | TBD |
-| WinUI    | TBD |
 
 ![Screenshot of the calendar page](screens/calendar-wip.png)
 
