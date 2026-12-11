@@ -1,82 +1,86 @@
 # Wellness Calendar
 
-A simple lifestyle journal to help you stay accountable. This collection of programs creates an environment that makes keeping track of your well-being easy.
+A simple lifestyle journal that helps you stay accountable. This collection of applications provides a straightforward environment for tracking your well-being.
 
-| Platform | Repo |
-|----------|------|
-| Web      | https://github.com/LowComDenom/wellness-calendar-web.git |
+| Platform | Repository |
+| --- | --- |
+| Web | [LowComDenom/wellness-calendar-web](https://github.com/LowComDenom/wellness-calendar-web) |
 
-![Screenshot of the calendar page](screens/calendar-wip.png)
+![Screenshot of the Wellness Calendar page](screens/calendar-wip.png)
 
-# How to run
+## How to Run
 
-Prerequisites (until scripts are fixed to account for all environments):
-* bun
-* pnpm
+> Until the scripts account for every environment, install the prerequisites manually.
 
-## Backend
+### Prerequisites
 
-1. Run `pnpm install` in the project root
-2. Create a databased in Postgres called `wellness calendar`
-3. Copy `example.env` to `.env` and add your Postgres server information on the `DB_URL` line
-4. Add a value for `SECRET` in `.env`
-5. Run `pnpm db-refresh` to start and seed the database with mock data (currently drops tables on each run by default)
-6. Run `pnpm run start` or `pnpm run dev` depending on environment to run the server
+- Bun
+- pnpm
+- PostgreSQL
 
-## Web Client
+### Backend
 
-1. Run `pnpm install` in the project root
-2. Add `VITE_API=/api` to `.env`
-3. Run `pnpm run dev`
+1. Run `pnpm install` in the project root.
+2. Create a PostgreSQL database named `wellness calendar`.
+3. Copy `example.env` to `.env`, then set the PostgreSQL server information on the `DB_URL` line.
+4. Set a value for `SECRET` in `.env`.
+5. Run `pnpm db-refresh` to initialize and seed the database with mock data. By default, this command drops tables on each run.
+6. Run `pnpm run start` or `pnpm run dev`, depending on your environment.
 
-# Major Release Checklist
+### Web Client
 
-## 1.0 : The MVP
+1. Run `pnpm install` in the project root.
+2. Add `VITE_API=/api` to `.env`.
+3. Run `pnpm run dev`.
+
+## Major Release Checklist
+
+### 1.0: The MVP
 
 - [x] Calendar UI
 - [x] User login
-- [x] Add/edit/delete multiple notes per day
+- [x] Add, edit, and delete multiple notes per day
 - [ ] Visually appealing UI
 
-## 2.0 : Better QoL, Better Feedback, More Features
+### 2.0: Better Quality of Life and More Features
 
 - [ ] Timeline view
-- [ ] Stats and Charts
+- [ ] Stats and charts
 - [ ] Search
 - [ ] Pinned notes
 - [ ] User-generated note templates
-- [ ] User feedback derrived from stats
+- [ ] User feedback derived from stats
 - [ ] Themes
-- [ ] OAuth Login
+- [ ] OAuth login
 - [ ] LLM integrations for smarter feedback
 
-## 3.0 : Experiments
+### 3.0: Experiments
 
 - [ ] Secure monetization
 
-# Core Deps
+## Core Dependencies
 
-## Backend
+### Backend
 
 - bcryptjs
-- express
+- Express
 - jsonwebtoken
 - pg
 
-## Frontend
+### Frontend
 
 - React
 - React Router
 - Vite
-- Tailwindcss
+- Tailwind CSS
 
-# Architecture
+## Architecture
 
-| Folder     | Content          |
-|------------|------------------|
-| src        | Main express app |
-| api        | Express routes   |
-| db         | Postgres client  |
-| db/query   | Postgres queries |
-| middleware | Mandating user authentication and request body fields |
-| utils      | Web token management |
+| Folder | Content |
+| --- | --- |
+| `src` | Main Express application |
+| `api` | Express routes |
+| `db` | PostgreSQL client |
+| `db/query` | PostgreSQL queries |
+| `middleware` | User authentication and request-body validation |
+| `utils` | Web token management |
