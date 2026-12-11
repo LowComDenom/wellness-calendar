@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Exercise the public and authenticated API routes with a temporary test user.
-# This file was Written by Codex Luna Medium
+# Exercise the public and authenticated API routes with a test user.
+# This file was written by Codex
 
 set -euo pipefail
 

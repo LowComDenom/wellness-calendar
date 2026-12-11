@@ -31,13 +31,13 @@ Prerequisites (until scripts are fixed to account for all environments):
 2. Add `VITE_API=/api` to `.env`
 3. Run `pnpm run dev`
 
-# Major Release Roadmap
+# Major Release Checklist
 
 ## 1.0 : The MVP
 
-- [ ] Calendar UI
+- [x] Calendar UI
 - [x] User login
-- [ ] Add/edit/delete multiple notes per day
+- [x] Add/edit/delete multiple notes per day
 - [ ] Visually appealing UI
 
 ## 2.0 : Better QoL, Better Feedback, More Features
