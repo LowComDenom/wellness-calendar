@@ -29,7 +29,7 @@ async function seed() {
   for (const [dateIndex, date] of DATES.entries()) {
     for (let noteOnDate = 0; noteOnDate < 2; noteOnDate++) {
       const index = dateIndex * 2 + noteOnDate
-      const type = ['nutrition', 'fitness', 'hydration'][index % 3]
+      const type = ['NUTRITION', 'FITNESS', 'HYDRATION'][index % 3]
       const note = makeNote(type, date, index + 1)
 
       await newNote(user.id, note)
@@ -42,9 +42,9 @@ async function seed() {
 
 function makeNote(type, date, number) {
   const titles = {
-    nutrition: ['Meal log', 'Food journal', 'Meal reflection'],
-    fitness: ['Movement log', 'Workout journal', 'Activity note'],
-    hydration: ['Hydration log', 'Fluid check-in', 'Water break'],
+    NUTRITION: ['Meal log', 'Food journal', 'Meal reflection'],
+    FITNESS: ['Movement log', 'Workout journal', 'Activity note'],
+    HYDRATION: ['Hydration log', 'Fluid check-in', 'Water break'],
   }
 
   return {
@@ -62,22 +62,22 @@ function makeNote(type, date, number) {
 }
 
 function makeFields(type) {
-  if (type === 'nutrition') {
+  if (type === 'NUTRITION') {
     const meal = faker.helpers.arrayElement([
       {
-        type: 'Breakfast', planned: '7:30 AM', actual: '7:40 AM',
+        type: 'Breakfast', planned: '07:30', actual: '07:40',
         details: 'Oatmeal with blueberries, walnuts, and yogurt',
       },
       {
-        type: 'Lunch', planned: '12:00 PM', actual: '12:10 PM',
+        type: 'Lunch', planned: '12:00', actual: '12:10',
         details: 'Grilled chicken, brown rice, and roasted vegetables',
       },
       {
-        type: 'Dinner', planned: '6:30 PM', actual: '6:45 PM',
+        type: 'Dinner', planned: '18:30', actual: '18:45',
         details: 'Baked salmon, sweet potato, and green beans',
       },
       {
-        type: 'Snack', planned: '3:00 PM', actual: '3:05 PM',
+        type: 'Snack', planned: '15:00', actual: '15:05',
         details: 'Apple slices with peanut butter',
       },
     ])
@@ -97,16 +97,13 @@ function makeFields(type) {
       { title: 'Grain, starch, sugar present?', value: faker.helpers.arrayElement([
         'Yes, oats and fruit', 'Yes, brown rice', 'Yes, sweet potato', 'Yes, apple',
       ]) },
-      { title: 'Snacking?', value: faker.helpers.arrayElement([
-        'No', 'Yes, planned afternoon snack',
-      ]) },
       { title: 'Walked after meal?', value: faker.helpers.arrayElement([
-        'No', 'Yes, 15 minutes', 'Yes, 20 minutes',
+        'No', 'Yes',
       ]) },
     ]
   }
 
-  if (type === 'fitness') {
+  if (type === 'FITNESS') {
     return [
       { title: 'Activity', value: faker.helpers.arrayElement([
         'Brisk walk outdoors', 'Full-body strength training',

@@ -12,7 +12,7 @@ export async function newNote(user_id, note_data) {
   const { rows: [note] } = await db.query(
     `
     insert into notes (user_id, date, title, description, type, fields)
-    values ($1, $2, $3, $4, $5, $6)
+    values ($1, $2, $3, $4, upper(trim($5)), $6)
     returning
       id,
       user_id,
@@ -76,7 +76,7 @@ export async function patchNote(id, updates) {
   
   const { rows: [note] } = await db.query(
     `update notes
-    set date = $2, title = $3, description = $4, type = $5 , fields = $6
+    set date = $2, title = $3, description = $4, type = upper(trim($5)), fields = $6
     where id = $1
     returning
       id,

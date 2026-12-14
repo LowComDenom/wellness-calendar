@@ -61,17 +61,17 @@ for index in "${!FALL_DATES[@]}"; do
     number=$((index * 2 + note_on_date))
     case $(((number - 1) % 3)) in
       0)
-        type='nutrition'
+        type='NUTRITION'
         title="Meal log $number"
         case $(((number - 1) / 3)) in
-          0) fields='[{"title":"Meal type","value":"Breakfast"},{"title":"Planned meal time","value":"7:30 AM"},{"title":"Actual meal time","value":"7:40 AM"},{"title":"Pre-meal assessment","value":"Hungry and ready to eat"},{"title":"Meal details","value":"Oatmeal with blueberries, walnuts, and yogurt"},{"title":"Post-meal reflection","value":"Filling and steady energy through the morning"},{"title":"Grain, starch, sugar present?","value":"Yes, oats and berries"},{"title":"Snacking?","value":"No"},{"title":"Walked after meal?","value":"Yes, 15 minutes"}]' ;;
-          1) fields='[{"title":"Meal type","value":"Lunch"},{"title":"Planned meal time","value":"12:00 PM"},{"title":"Actual meal time","value":"12:10 PM"},{"title":"Pre-meal assessment","value":"Moderately hungry"},{"title":"Meal details","value":"Grilled chicken, brown rice, and roasted vegetables"},{"title":"Post-meal reflection","value":"Satisfied; portion felt about right"},{"title":"Grain, starch, sugar present?","value":"Yes, brown rice"},{"title":"Snacking?","value":"No"},{"title":"Walked after meal?","value":"No"}]' ;;
-          2) fields='[{"title":"Meal type","value":"Dinner"},{"title":"Planned meal time","value":"6:30 PM"},{"title":"Actual meal time","value":"6:45 PM"},{"title":"Pre-meal assessment","value":"Very hungry after a busy afternoon"},{"title":"Meal details","value":"Baked salmon, sweet potato, and green beans"},{"title":"Post-meal reflection","value":"Enjoyed the meal and felt comfortably full"},{"title":"Grain, starch, sugar present?","value":"Yes, sweet potato"},{"title":"Snacking?","value":"No"},{"title":"Walked after meal?","value":"Yes, 20 minutes"}]' ;;
-          3) fields='[{"title":"Meal type","value":"Snack"},{"title":"Planned meal time","value":"3:00 PM"},{"title":"Actual meal time","value":"3:05 PM"},{"title":"Pre-meal assessment","value":"A little hungry between meals"},{"title":"Meal details","value":"Apple slices with peanut butter"},{"title":"Post-meal reflection","value":"Simple snack that held me until dinner"},{"title":"Grain, starch, sugar present?","value":"Yes, apple"},{"title":"Snacking?","value":"Yes, planned afternoon snack"},{"title":"Walked after meal?","value":"No"}]' ;;
+          0) fields='[{"title":"Meal type","value":"Breakfast"},{"title":"Planned meal time","value":"07:30"},{"title":"Actual meal time","value":"07:40"},{"title":"Pre-meal assessment","value":"Hungry and ready to eat"},{"title":"Meal details","value":"Oatmeal with blueberries, walnuts, and yogurt"},{"title":"Post-meal reflection","value":"Filling and steady energy through the morning"},{"title":"Grain, starch, sugar present?","value":"Yes, oats and berries"},{"title":"Walked after meal?","value":"Yes"}]' ;;
+          1) fields='[{"title":"Meal type","value":"Lunch"},{"title":"Planned meal time","value":"12:00"},{"title":"Actual meal time","value":"12:10"},{"title":"Pre-meal assessment","value":"Moderately hungry"},{"title":"Meal details","value":"Grilled chicken, brown rice, and roasted vegetables"},{"title":"Post-meal reflection","value":"Satisfied; portion felt about right"},{"title":"Grain, starch, sugar present?","value":"Yes, brown rice"},{"title":"Walked after meal?","value":"No"}]' ;;
+          2) fields='[{"title":"Meal type","value":"Dinner"},{"title":"Planned meal time","value":"18:30"},{"title":"Actual meal time","value":"18:45"},{"title":"Pre-meal assessment","value":"Very hungry after a busy afternoon"},{"title":"Meal details","value":"Baked salmon, sweet potato, and green beans"},{"title":"Post-meal reflection","value":"Enjoyed the meal and felt comfortably full"},{"title":"Grain, starch, sugar present?","value":"Yes, sweet potato"},{"title":"Walked after meal?","value":"Yes"}]' ;;
+          3) fields='[{"title":"Meal type","value":"Snack"},{"title":"Planned meal time","value":"15:00"},{"title":"Actual meal time","value":"15:05"},{"title":"Pre-meal assessment","value":"A little hungry between meals"},{"title":"Meal details","value":"Apple slices with peanut butter"},{"title":"Post-meal reflection","value":"Simple snack that held me until dinner"},{"title":"Grain, starch, sugar present?","value":"Yes, apple"},{"title":"Walked after meal?","value":"No"}]' ;;
         esac
         ;;
       1)
-        type='fitness'
+        type='FITNESS'
         title="Movement log $number"
         case $(((number - 1) / 3)) in
           0) fields='[{"title":"Activity","value":"Brisk walk outdoors"},{"title":"Duration","value":"30 minutes"},{"title":"How did it feel?","value":"Comfortable pace; felt refreshed afterward"}]' ;;
@@ -81,7 +81,7 @@ for index in "${!FALL_DATES[@]}"; do
         esac
         ;;
       2)
-        type='hydration'
+        type='HYDRATION'
         title="Hydration log $number"
         case $(((number - 1) / 3)) in
           0) fields='[{"title":"Fluid type","value":"Water"},{"title":"Volume","value":"500 mL"}]' ;;

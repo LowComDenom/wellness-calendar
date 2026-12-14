@@ -9,6 +9,10 @@ import {
 import requireBody, { isIsoDate } from '../middleware/requireBody'
 import requireUser from '../middleware/requireUser'
 
+const ALLOWED_TYPES = ['FITNESS', 'NUTRITION', 'HYDRATION']
+const isValidNoteType = (value) =>
+  typeof value === 'string' && ALLOWED_TYPES.includes(value.trim().toUpperCase())
+
 router.use(requireUser)
 
 router.get('/', async (req, res) => {
@@ -23,11 +27,14 @@ router.post('/', requireBody(
   ['date', 'type', 'fields'],
   {
     date: isIsoDate,
-    type: (value) => ['fitness', 'nutrition', 'hydration'].includes(value),
+    type: isValidNoteType,
     fields: Array.isArray
   }),
   async(req, res) => {
-    const note = await newNote(req.user.id, req.body)
+    const note = await newNote(req.user.id, {
+      ...req.body,
+      type: req.body.type.trim().toUpperCase(),
+    })
     res.status(201).send(note)
 })
 
@@ -72,10 +79,13 @@ router.patch('/by-id/:id', requireBody(
   ['date', 'type', 'fields'],
   {
     date: isIsoDate,
-    type: (value) => ['fitness', 'nutrition', 'hydration'].includes(value),
+    type: isValidNoteType,
     fields: Array.isArray
   }),
   async (req, res) => {
-    const note = await patchNote(req.note.id, req.body)
+    const note = await patchNote(req.note.id, {
+      ...req.body,
+      type: req.body.type.trim().toUpperCase(),
+    })
     res.status(201).send(note)
 })
