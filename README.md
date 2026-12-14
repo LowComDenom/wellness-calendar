@@ -1,4 +1,4 @@
-# Wellness Calendar
+# Wellness Calendar (old)
 
 A simple lifestyle journal that helps you stay accountable. This collection of applications provides a straightforward environment for tracking your well-being.
 
