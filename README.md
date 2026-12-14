@@ -6,7 +6,7 @@ A simple lifestyle journal that helps you stay accountable. This collection of a
 | --- | --- |
 | Web | [LowComDenom/wellness-calendar-web](https://github.com/LowComDenom/wellness-calendar-web) |
 
-![Screenshot of the Wellness Calendar's Landing Page](screens/Landing.png)
+![Screenshot of the Wellness Calendar's Landing Page](screens/landing.png)
 ![Screenshot of the Wellness Calendar's Calendar Page](screens/Calendar.png)
 
 ## How to Run
