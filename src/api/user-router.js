@@ -4,15 +4,13 @@ export default router
 
 import { register, login } from '../db/query/users'
 import { newToken } from '../utils/jwt'
-import requireBody from '../middleware/requireBody'
+import requireBody, { isNonBlankString } from '../middleware/requireBody'
 
-router.post('/register', requireBody(['username', 'password']), async (req, res) => {
+router.post('/register', requireBody(['username', 'password'], {username: isNonBlankString, password: isNonBlankString}), async (req, res) => {
   const { username, password } = req.body
-  
   const user = await register(username, password)
-
-  const token = newToken({ id: user.id })
   
+  const token = newToken({ id: user.id })
   res.status(201).send(token)
 })
 

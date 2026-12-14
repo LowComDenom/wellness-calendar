@@ -17,8 +17,8 @@ Prerequisites (until scripts are fixed to account for all environments):
 ## Backend
 
 1. Run `pnpm install` in the project root
-2. Create a databased in Postgres called `wellness calendar`
-3. Copy `example.env` to `.env` and add your Postgres server information on the `DB_URL` line
+2. Create a databased in Postgres called `wellness-calendar`
+3. Copy `.env.example` to `.env` and add your Postgres server information on the `DB_URL` line
 4. Add a value for `SECRET` in `.env`
 5. Run `pnpm db-refresh` to start and seed the database with mock data (currently drops tables on each run by default)
 6. Run `pnpm run start` or `pnpm run dev` depending on environment to run the server

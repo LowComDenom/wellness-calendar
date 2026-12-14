@@ -53,7 +53,7 @@ fi
 AUTH_HEADER="Authorization: Bearer $TOKEN"
 
 request 'GET /notes without authentication' 401 "$BASE_URL/notes"
-request 'GET /notes (initial, no notes)' 404 -H "$AUTH_HEADER" "$BASE_URL/notes"
+request 'GET /notes (initial, no notes)' 200 -H "$AUTH_HEADER" "$BASE_URL/notes"
 
 for index in "${!FALL_DATES[@]}"; do
   date="${FALL_DATES[$index]}"

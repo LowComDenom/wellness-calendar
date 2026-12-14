@@ -31,15 +31,14 @@ export async function register(username, password) {
  * @returns user
  */
 export async function login(username, password) {
-  const { rows: [user] } = await db.query(`select * from users where username = $1`, [username])
-  
+  const { rows: [user] } = await db.query(`select id, username, password_hash from users where username = $1`, [username])
   if (!user) return null
   
   const verified = await bcrypt.compare(password, user.password_hash)
-  
   if (!verified) return null
-  
-  return user
+
+  const { password_hash: _, ...safeUser } = user
+  return safeUser
 }
 
 /**
@@ -48,7 +47,7 @@ export async function login(username, password) {
  * @returns user
  */
 export async function getUser(id) {
-  const { rows: [user] } = await db.query(`select * from users where id = $1`, [id])
+  const { rows: [user] } = await db.query(`select id, username from users where id = $1`, [id])
   
   return user
 }

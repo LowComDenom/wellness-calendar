@@ -14,6 +14,7 @@ await db.connect()
 app.use(express.json())
 app.use(cors())
 app.use(express.urlencoded({ extended: true }))
+
 app.use(getUserFromToken)
 
 app.use('/users', userRouter)
@@ -21,6 +22,16 @@ app.use('/notes', noteRouter)
 
 app.get('/', (req, res) => {
   res.send('nothing to see here')
+})
+
+app.use((err, req, res, next) => {
+  switch (err.code) {
+    case '23505':
+      return res.status(409).send('Username already in use.')
+    default:
+      next(err)
+  }
+  res.status(500).send('Something went wrong.')
 })
 
 app.use((err, req, res, next) => {
