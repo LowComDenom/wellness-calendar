@@ -51,14 +51,11 @@ For running the browser UI, see the [Web Client README](https://github.com/LowCo
 
 ### The MVP
 
-- [x] Calendar UI
 - [x] User login
 - [x] Add, edit, and delete multiple notes per day
-- [x] Visually appealing UI
 
 ### 1.0: More Core Features
 
-- [x] Timeline view
 - [ ] Goals
 - [ ] Stats and charts
 - [ ] Search
