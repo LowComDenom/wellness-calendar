@@ -9,9 +9,37 @@ import {
 import requireBody, { isIsoDate } from '../middleware/requireBody'
 import requireUser from '../middleware/requireUser'
 
-const ALLOWED_TYPES = ['FITNESS', 'NUTRITION', 'HYDRATION']
+const FIELDS_BY_TYPE = {
+  NUTRITION: [
+    'Meal type',
+    'Planned meal time',
+    'Actual meal time',
+    'Pre-meal assessment',
+    'Meal details',
+    'Post-meal reflection',
+    'Grain, starch, sugar present?',
+    'Walked after meal?',
+  ],
+  FITNESS: ['Activity', 'Duration', 'How did it feel?'],
+  HYDRATION: ['Fluid type', 'Volume'],
+}
+
+const ALLOWED_TYPES = Object.keys(FIELDS_BY_TYPE)
 const isValidNoteType = (value) =>
   typeof value === 'string' && ALLOWED_TYPES.includes(value.trim().toUpperCase())
+
+function filterCompatibleFields(type, fields) {
+  const allowed = new Set(FIELDS_BY_TYPE[type] ?? [])
+  return fields
+    .filter(
+      (field) =>
+        field !== null &&
+        typeof field === 'object' &&
+        typeof field.title === 'string' &&
+        allowed.has(field.title)
+    )
+    .map(({ title, value }) => ({ title, value: value ?? '' }))
+}
 
 router.use(requireUser)
 
@@ -31,9 +59,11 @@ router.post('/', requireBody(
     fields: Array.isArray
   }),
   async(req, res) => {
+    const type = req.body.type.trim().toUpperCase()
     const note = await newNote(req.user.id, {
       ...req.body,
-      type: req.body.type.trim().toUpperCase(),
+      type,
+      fields: filterCompatibleFields(type, req.body.fields),
     })
     res.status(201).send(note)
 })
@@ -83,9 +113,11 @@ router.patch('/by-id/:id', requireBody(
     fields: Array.isArray
   }),
   async (req, res) => {
+    const type = req.body.type.trim().toUpperCase()
     const note = await patchNote(req.note.id, {
       ...req.body,
-      type: req.body.type.trim().toUpperCase(),
+      type,
+      fields: filterCompatibleFields(type, req.body.fields),
     })
     res.status(201).send(note)
 })
