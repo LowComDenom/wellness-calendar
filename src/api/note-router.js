@@ -25,9 +25,23 @@ const FIELDS_BY_TYPE = {
 }
 
 const ALLOWED_TYPES = Object.keys(FIELDS_BY_TYPE)
+
+/**
+ * Validates that a note type is a non-empty string matching one of the supported categories.
+ *
+ * @param {unknown} value - Raw `type` value from a request payload.
+ * @returns {boolean} `true` if `value` normalizes to an allowed note type.
+ */
 const isValidNoteType = (value) =>
   typeof value === 'string' && ALLOWED_TYPES.includes(value.trim().toUpperCase())
 
+/**
+ * Strips any fields whose `title` is not compatible with the target note type.
+ *
+ * @param {string} type - Normalized uppercase note type (`NUTRITION`, `FITNESS`, or `HYDRATION`).
+ * @param {Array<{ title?: unknown, value?: unknown }>} fields - Incoming field entries.
+ * @returns {Array<{ title: string, value: unknown }>} Compatible field entries with defaulted values.
+ */
 function filterCompatibleFields(type, fields) {
   const allowed = new Set(FIELDS_BY_TYPE[type] ?? [])
   return fields
@@ -68,7 +82,6 @@ router.post('/', requireBody(
     res.status(201).send(note)
 })
 
-// Get notes from a particular date (Ex: 2026-05-03)
 router.param('date', async (req, res, next, date) => {
   if (!isIsoDate(date)) return res.status(400).send(`Invalid date format: ${date}`)
   
@@ -80,7 +93,6 @@ router.get('/by-date/:date', (req, res) => {
   res.status(200).send(req.notes)
 })
 
-// Get and modify notes by ID
 router.param('id', async (req, res, next, id) => {
   if (!/^\d+$/.test(id)) return res.status(400).send('Invalid note id.')
   

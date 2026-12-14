@@ -22,6 +22,11 @@ try {
   await db.end()
 }
 
+/**
+ * Seeds a demo user (`test_user`) and 12 sample wellness notes across preset dates.
+ *
+ * @returns {Promise<void>}
+ */
 async function seed() {
   const user = await register('test_user', 'test_password')
   let noteCount = 0
@@ -40,6 +45,14 @@ async function seed() {
   console.log(`Created ${noteCount} notes for test_user.`)
 }
 
+/**
+ * Generates a deterministic sample note object for a given category and date.
+ *
+ * @param {'NUTRITION' | 'FITNESS' | 'HYDRATION'} type - Note category.
+ * @param {string} date - ISO date string (`YYYY-MM-DD`).
+ * @param {number} number - Sequential note number appended to the title.
+ * @returns {{ date: string, title: string, description: string, type: string, fields: Array<{ title: string, value: string }> }} Generated note payload.
+ */
 function makeNote(type, date, number) {
   const titles = {
     NUTRITION: ['Meal log', 'Food journal', 'Meal reflection'],
@@ -61,6 +74,12 @@ function makeNote(type, date, number) {
   }
 }
 
+/**
+ * Builds structured template fields matching a specific note category.
+ *
+ * @param {'NUTRITION' | 'FITNESS' | 'HYDRATION'} type - Note category.
+ * @returns {Array<{ title: string, value: string }>} Category-specific field entries.
+ */
 function makeFields(type) {
   if (type === 'NUTRITION') {
     const meal = faker.helpers.arrayElement([
