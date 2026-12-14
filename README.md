@@ -49,25 +49,27 @@ For running the browser UI, see the [Web Client README](https://github.com/LowCo
 
 ## Major Release Checklist
 
-### 1.0: The MVP
+### The MVP
 
 - [x] Calendar UI
 - [x] User login
 - [x] Add, edit, and delete multiple notes per day
 - [x] Visually appealing UI
 
-### 2.0: Better Quality of Life and More Features
+### 1.0: More Core Features
 
-- [ ] Timeline view
+- [x] Timeline view
 - [ ] Goals
 - [ ] Stats and charts
 - [ ] Search
 - [ ] Pinned notes
+
+### 2.0: Customization and Convenience
+
 - [ ] Theming
-- [ ] Improved UX
-- [ ] OAuth
 - [ ] User-generated note templates
 - [ ] User feedback derived from stats
+- [ ] OAuth
 - [ ] LLM integrations for smarter feedback
 
 ## Core Dependencies
