@@ -2,12 +2,12 @@
   "name": "wellness-calendar",
   "version": "0.0.0",
   "description": "",
-  "main": "app.js",
+  "main": "src/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "bash sample-data/test-routes.sh",
     "dev": "bun --watch --env-file=.env src/app.js",
     "start": "bun --env-file=.env src/app.js",
-    "db-refresh": "psql -d wellness-calendar -f sample-data/schema.sql && bun --env-file=.env sample-data/seed.js",
+    "db-refresh": "psql -d wellness-calendar -f sample-data/refresh-schema.sql && bun --env-file=.env sample-data/seed.js",
     "db-table": "psql -d wellness-calendar -f src/db/schema.sql"
   },
   "keywords": [],

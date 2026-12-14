@@ -6,7 +6,7 @@ import {
   newNote, patchNote, deleteNote,
   getNotes, getNote, getNotesByDate
 } from '../db/query/notes'
-import requireBody from '../middleware/requireBody'
+import requireBody, { isIsoDate } from '../middleware/requireBody'
 import requireUser from '../middleware/requireUser'
 
 router.use(requireUser)
@@ -14,28 +14,28 @@ router.use(requireUser)
 router.get('/', async (req, res) => {
   const notes = await getNotes(req.user.id)
 
-  if (notes.length <= 0) return res.status(404).send('No notes yet.')
+  if (notes.length <= 0) return res.status(200).send([])
 
   res.status(200).send(notes)
 })
 
-router.post('/', requireBody(['date', 'type', 'fields']), async (req, res) => {
-  const note = await newNote(req.user.id, req.body)
-
-  res.status(201).send(note)
+router.post('/', requireBody(
+  ['date', 'type', 'fields'],
+  {
+    date: isIsoDate,
+    type: (value) => ['fitness', 'nutrition', 'hydration'].includes(value),
+    fields: Array.isArray
+  }),
+  async(req, res) => {
+    const note = await newNote(req.user.id, req.body)
+    res.status(201).send(note)
 })
 
 // Get notes from a particular date (Ex: 2026-05-03)
 router.param('date', async (req, res, next, date) => {
-  const notes = await getNotesByDate(req.user.id, date)
-
-  if (notes.length <= 0) return res.status(404).send('No notes at this date.')
-
-  if (notes[0].user_id !== req.user.id)
-    return res.status(403).send('Authentication error.')
-
-  req.notes = notes
-
+  if (!isIsoDate(date)) return res.status(400).send(`Invalid date format: ${date}`)
+  
+  req.notes = await getNotesByDate(req.user.id, date)
   next()
 })
 
@@ -45,7 +45,9 @@ router.get('/by-date/:date', (req, res) => {
 
 // Get and modify notes by ID
 router.param('id', async (req, res, next, id) => {
-  const note = await getNote(id)
+  if (!/^\d+$/.test(id)) return res.status(400).send('Invalid note id.')
+  
+  const note = await getNote(Number(id))
 
   if (!note) return res.status(404).send('Note not found.')
 
@@ -66,7 +68,14 @@ router.delete('/by-id/:id', async (req, res) => {
   res.status(204).end()
 })
 
-router.patch('/by-id/:id', requireBody(['date', 'type', 'fields']), async (req, res) => {
-  const note = await patchNote(req.note.id, req.body)
-  res.status(201).send(note)
+router.patch('/by-id/:id', requireBody(
+  ['date', 'type', 'fields'],
+  {
+    date: isIsoDate,
+    type: (value) => ['fitness', 'nutrition', 'hydration'].includes(value),
+    fields: Array.isArray
+  }),
+  async (req, res) => {
+    const note = await patchNote(req.note.id, req.body)
+    res.status(201).send(note)
 })

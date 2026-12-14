@@ -17,15 +17,11 @@ export default async function getUserFromToken(req, res, next) {
   
   try {
     const { id } = verifyToken(token)
-    
     const user = await getUser(id)
-    
     req.user = user
-    
-    next()
   } catch (e) {
     console.error(e)
-    
-    res.status(401).send('Invalid token.')
   }
+  
+  next()
 }

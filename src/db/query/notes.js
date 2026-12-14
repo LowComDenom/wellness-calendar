@@ -32,7 +32,6 @@ export async function newNote(user_id, note_data) {
  * @returns note
  */
 export async function getNote(id) {
-  // const { rows: [note] } = await db.query(`select * from notes where id = $1`, [id])
   const { rows: [note] } = await db.query(
     `select id, user_id, to_char(date, 'YYYY-MM-DD') as date, title, description, type, fields
     from notes where id = $1`,
@@ -48,7 +47,6 @@ export async function getNote(id) {
  * @returns user's notes 
  */
 export async function getNotes(user_id) {
-  // const { rows: notes } = await db.query(`select * from notes where user_id = $1`, [user_id])
   const { rows: notes } = await db.query(
     `select id, user_id, to_char(date, 'YYYY-MM-DD') as date, title, description, type, fields
     from notes where user_id = $1`,
@@ -64,7 +62,6 @@ export async function getNotes(user_id) {
  * @returns user's notes for a specified date
  */
 export async function getNotesByDate(user_id, date) {
-  // const { rows: notes } = await db.query(`select * from notes where user_id = $1 and date = $2`, [user_id, date])
   const { rows: notes } = await db.query(
     `select id, user_id, to_char(date, 'YYYY-MM-DD') as date, title, description, type, fields
     from notes where user_id = $1 and date = $2`,

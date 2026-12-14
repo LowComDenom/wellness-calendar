@@ -13,3 +13,5 @@ create table notes (
     type text not null,
     fields json not null check (json_typeof(fields) = 'array')
 );
+
+create index notes_user_id_date_idx on notes (user_id, date);
