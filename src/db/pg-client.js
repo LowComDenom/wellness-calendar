@@ -1,5 +1,6 @@
 import pg from 'pg'
 
+// for web
 const db = new pg.Client({
   connectionString: process.env.DB_URL,
   ssl: {
