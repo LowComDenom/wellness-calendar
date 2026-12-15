@@ -58,7 +58,6 @@ For running the browser UI, see the [Web Client README](https://github.com/LowCo
 
 - [ ] Goals
 - [ ] Stats and charts
-- [ ] Search
 - [ ] Pinned notes
 
 ### 2.0: Customization and Convenience
