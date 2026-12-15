@@ -2,7 +2,14 @@ import bcrypt from 'bcryptjs'
 
 import db from '../pg-client'
 
-const SALT = Number(process.env.SALT_LVL ?? 10)
+/**
+ * Reads the bcrypt cost factor from `process.env.SALT_LVL` at request time.
+ *
+ * @returns {number} Bcrypt salt rounds.
+ */
+function getSaltRounds() {
+  return Number(process.env.SALT_LVL ?? 10)
+}
 
 /**
  * Hashes a plaintext password and inserts a new user account.
@@ -12,7 +19,7 @@ const SALT = Number(process.env.SALT_LVL ?? 10)
  * @returns {Promise<{ id: number, username: string }>} The newly created user record without its password hash.
  */
 export async function register(username, password) {
-  const password_hash = await bcrypt.hash(password, SALT)
+  const password_hash = await bcrypt.hash(password, getSaltRounds())
 
   const { rows: [user] } = await db.query(
     `

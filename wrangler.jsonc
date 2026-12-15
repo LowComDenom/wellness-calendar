@@ -1,9 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wellness-calendar",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": {
-    "enabled": true
-  },
-  "main": "src/app.js"
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
 }

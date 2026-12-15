@@ -2,11 +2,11 @@
   "name": "wellness-calendar",
   "version": "0.0.0",
   "description": "",
-  "main": "src/app.js",
+  "main": "src/server.js",
   "scripts": {
     "test": "bash sample-data/test-routes.sh",
-    "dev": "bun --watch --env-file=.env src/app.js",
-    "start": "bun --env-file=.env src/app.js",
+    "dev": "bun --watch --env-file=.env src/server.js",
+    "start": "bun --env-file=.env src/server.js",
     "db-refresh": "psql -d wellness-calendar -f sample-data/refresh-schema.sql && bun --env-file=.env sample-data/seed.js",
     "db-table": "psql -d wellness-calendar -f src/db/schema.sql"
   },
