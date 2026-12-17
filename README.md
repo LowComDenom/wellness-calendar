@@ -9,16 +9,13 @@ The browser-based user interface lives in its own repository so the API can be s
 | **Backend API** *(this repo)* | [LowComDenom/wellness-calendar](https://github.com/LowComDenom/wellness-calendar) | Express REST API, JWT authentication, and PostgreSQL database layer |
 | **Web Client** | [LowComDenom/wellness-calendar-web](https://github.com/LowComDenom/wellness-calendar-web) | React single-page web application |
 
-![Screenshot of Wellness Calendar's Landing Page](screens/landing.png)
-![Screenshot of Wellness Calendar's Calendar Page](screens/Calendar.png)
-
 ## How to Run
 
 > Until the scripts account for every environment, install the prerequisites manually.
 
 ### Prerequisites
 
-- Bun
+- Bun (modifying the scripts to use node instead should work too)
 - pnpm
 - PostgreSQL
 
